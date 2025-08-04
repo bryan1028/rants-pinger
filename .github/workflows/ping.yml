@@ -1,0 +1,14 @@
+name: Keep Render Site Awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # Every 10 minutes
+  workflow_dispatch:        # Optional: run manually
+
+jobs:
+  ping-site:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Curl your site
+        run: curl -s -o /dev/null https://rantoftheday.onrender.com
